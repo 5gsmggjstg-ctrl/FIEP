@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fondation Ivrance et Emmanuel Pierre (FIEP)</title>
+<meta name="claude:search" content="Bilingual French and English welcome page for a family charitable foundation supporting a school in Haiti and student scholarships in Canada. Visitors read about the school, the mission, and give through a prominent donate button. Warm photo-led nonprofit landing page in blue and red.">
+<meta name="description" content="Fondation familiale qui soutient l'École Mission Oasis de Savane Diane en Haïti et remet des bourses d'études au Canada. Organisme de bienfaisance enregistré 78208 7878 RR 0001.">
+<meta property="og:title" content="Fondation Ivrance et Emmanuel Pierre">
+<meta property="og:description" content="Éducation, dignité et persévérance, en Haïti et au Canada.">
+<meta property="og:image" content="img/ecole-oasis-eleves.jpg">
+<style>
+  :root{
+    --ink:#1c2230; --muted:#5a6272; --paper:#fbf8f3; --card:#ffffff;
+    --blue:#0b3d91; --red:#c8102e; --gold:#e8a317; --line:#e6e0d6;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--paper);line-height:1.6}
+  img{max-width:100%;display:block}
+  a{color:var(--blue)}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+
+  /* language switch: only the active language is shown */
+  html[lang="fr"] [lang="en"], html[lang="en"] [lang="fr"]{display:none !important}
+
+  header{position:sticky;top:0;z-index:10;background:rgba(251,248,243,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+  .bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0}
+  .brand{font-weight:700;letter-spacing:.02em;text-decoration:none;color:var(--ink);line-height:1.2}
+  .brand small{display:block;font-weight:400;color:var(--muted);font-size:.8rem}
+  .actions{display:flex;align-items:center;gap:10px}
+  .lang{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;font:inherit;font-size:.85rem;cursor:pointer}
+  .btn{display:inline-block;background:var(--red);color:#fff;text-decoration:none;font-weight:700;border-radius:999px;padding:12px 24px;transition:transform .1s,background .2s}
+  .btn:hover{background:#a50d26;transform:translateY(-1px)}
+  .btn.small{padding:8px 16px;font-size:.9rem}
+  .btn.ghost{background:transparent;color:var(--blue);border:2px solid var(--blue)}
+  .btn.ghost:hover{background:var(--blue);color:#fff}
+
+  .flag{height:6px;background:linear-gradient(var(--blue) 0 50%,var(--red) 50% 100%)}
+
+  .hero{padding:56px 0 48px}
+  .hero .grid{display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:center}
+  .eyebrow{text-transform:uppercase;letter-spacing:.12em;font-size:.78rem;color:var(--red);font-weight:700;margin:0 0 10px}
+  h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(2rem,4.5vw,3.1rem);line-height:1.12;margin:0 0 18px}
+  h2{font-family:Georgia,"Times New Roman",serif;font-size:clamp(1.6rem,3vw,2.1rem);line-height:1.2;margin:0 0 14px}
+  .lead{font-size:1.15rem;color:var(--muted);margin:0 0 26px}
+  .hero-cta{display:flex;flex-wrap:wrap;gap:12px}
+  .hero img{border-radius:18px;box-shadow:0 18px 40px rgba(28,34,48,.18);aspect-ratio:4/3;object-fit:cover;width:100%}
+
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;padding:8px 0 56px}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+  .stat b{display:block;font-family:Georgia,serif;font-size:2rem;color:var(--blue);line-height:1.1}
+  .stat span{color:var(--muted);font-size:.92rem}
+
+  section{padding:56px 0}
+  section.alt{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+  .photos{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .photos img{border-radius:12px;aspect-ratio:3/4;object-fit:cover;width:100%}
+  .photos img.wide{grid-column:1/-1;aspect-ratio:16/9}
+
+  .pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:24px}
+  .pillar{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--blue);border-radius:12px;padding:22px}
+  .pillar:nth-child(2){border-top-color:var(--red)}
+  .pillar:nth-child(3){border-top-color:var(--gold)}
+  .pillar h3{margin:0 0 8px;font-size:1.1rem}
+  .pillar p{margin:0;color:var(--muted)}
+
+  blockquote{margin:28px 0 0;padding:18px 22px;border-left:4px solid var(--gold);background:#fff8ea;border-radius:0 12px 12px 0;font-family:Georgia,serif;font-style:italic}
+  blockquote cite{display:block;margin-top:8px;font-style:normal;font-size:.9rem;color:var(--muted)}
+
+  .donate{background:var(--blue);color:#fff;text-align:center}
+  .donate h2{color:#fff}
+  .donate p{color:#dbe4f5;max-width:640px;margin:0 auto 26px}
+  .donate .btn{font-size:1.1rem;padding:16px 34px;background:#fff;color:var(--blue)}
+  .donate .btn:hover{background:var(--gold);color:var(--ink)}
+  .ways{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:40px;text-align:left}
+  .way{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);border-radius:12px;padding:20px}
+  .way h3{margin:0 0 6px;font-size:1rem;color:#fff}
+  .way p{margin:0;font-size:.92rem;color:#dbe4f5}
+  .way a{color:#fff}
+
+  footer{padding:36px 0;color:var(--muted);font-size:.9rem}
+  footer .cols{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px}
+
+  @media (max-width:820px){
+    .hero .grid,.two{grid-template-columns:1fr}
+    .stats{grid-template-columns:repeat(2,1fr)}
+    .pillars,.ways{grid-template-columns:1fr}
+    .brand small{display:none}
+  }
+</style>
+</head>
+<body>
+<div class="flag" aria-hidden="true"></div>
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="#">FIEP
+      <small lang="fr">Fondation Ivrance et Emmanuel Pierre</small>
+      <small lang="en">Ivrance and Emmanuel Pierre Foundation</small>
+    </a>
+    <div class="actions">
+      <button class="lang" id="langBtn" type="button" aria-label="Switch language / Changer de langue">
+        <span lang="fr">English</span><span lang="en">Français</span>
+      </button>
+      <a class="btn small" href="#donner"><span lang="fr">Faire un don</span><span lang="en">Donate</span></a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="wrap hero">
+    <div class="grid">
+      <div>
+        <p class="eyebrow"><span lang="fr">Bienvenue · Byenveni</span><span lang="en">Welcome · Byenveni</span></p>
+        <h1>
+          <span lang="fr">Semer l'espoir par l'éducation, en Haïti et au Canada.</span>
+          <span lang="en">Sowing hope through education, in Haiti and in Canada.</span>
+        </h1>
+        <p class="lead">
+          <span lang="fr">Depuis 1982, la famille Pierre soutient l'École Mission Oasis de Savane Diane, dans l'Artibonite. Aujourd'hui, notre fondation poursuit cet engagement et remet des bourses à des jeunes qui persévèrent.</span>
+          <span lang="en">Since 1982, the Pierre family has supported École Mission Oasis de Savane Diane in Haiti's Artibonite region. Today, our foundation carries that commitment forward and awards scholarships to young people who persevere.</span>
+        </p>
+        <div class="hero-cta">
+          <a class="btn" href="#donner"><span lang="fr">Faire un don</span><span lang="en">Make a donation</span></a>
+          <a class="btn ghost" href="#oasis"><span lang="fr">Découvrir l'École Oasis</span><span lang="en">Discover Oasis School</span></a>
+        </div>
+      </div>
+      <img src="img/ecole-oasis-eleves.jpg" alt="Élèves de l'École Mission Oasis en uniforme / Oasis School students in uniform">
+    </div>
+  </div>
+
+  <div class="wrap stats">
+    <div class="stat"><b>1982</b><span lang="fr">Fondation de l'École Oasis</span><span lang="en">Oasis School founded</span></div>
+    <div class="stat"><b>~110</b><span lang="fr">élèves accueillis</span><span lang="en">students enrolled</span></div>
+    <div class="stat"><b>1</b><span lang="fr">repas et un verre de lait par jour</span><span lang="en">meal and a glass of milk a day</span></div>
+    <div class="stat"><b>60+</b><span lang="fr">bourses remises en 5 ans</span><span lang="en">scholarships in 5 years</span></div>
+  </div>
+
+  <section class="alt" id="oasis">
+    <div class="wrap two">
+      <div>
+        <p class="eyebrow">École Mission Oasis de Savane Diane</p>
+        <h2><span lang="fr">Une école, une cantine, une communauté</span><span lang="en">A school, a canteen, a community</span></h2>
+        <p lang="fr">Située dans une vaste savane de l'Artibonite, l'ÉMOSD est reconnue par le ministère de l'Éducation nationale. Certains enfants marchent près de deux heures pour s'y rendre, souvent le ventre vide.</p>
+        <p lang="en">Set in a vast savannah in Haiti's Artibonite region, ÉMOSD is recognized by Haiti's Ministry of National Education. Some children walk nearly two hours to get there, often on an empty stomach.</p>
+        <p lang="fr">L'école repose entièrement sur des dons privés. Ils financent l'enseignement préscolaire et fondamental, la cantine qui sert un repas et un verre de lait chaque jour, et la formation des enseignants.</p>
+        <p lang="en">The school relies entirely on private donations. They fund preschool and basic education, the canteen that serves a meal and a glass of milk every day, and teacher training.</p>
+      </div>
+      <div class="photos">
+        <img src="img/verre-de-lait.jpg" alt="Verres de lait préparés pour les élèves / Cups of milk ready for students">
+        <img src="img/repas-cantine.jpg" alt="Repas servis à la cantine / Meals served at the canteen">
+        <img class="wide" src="img/salle-de-classe.jpg" alt="Élèves en classe / Students in class">
+      </div>
+    </div>
+  </section>
+
+  <section id="mission">
+    <div class="wrap">
+      <p class="eyebrow"><span lang="fr">La vision d'une famille</span><span lang="en">A family's vision</span></p>
+      <h2><span lang="fr">Notre mission</span><span lang="en">Our mission</span></h2>
+      <div class="pillars">
+        <div class="pillar">
+          <h3><span lang="fr">L'École Mission Oasis</span><span lang="en">Oasis School</span></h3>
+          <p lang="fr">Exploiter et soutenir l'École Mission Oasis, dans l'Artibonite, en Haïti.</p>
+          <p lang="en">Running and supporting École Mission Oasis in Haiti's Artibonite region.</p>
+        </div>
+        <div class="pillar">
+          <h3><span lang="fr">La persévérance scolaire</span><span lang="en">Student perseverance</span></h3>
+          <p lang="fr">Appuyer des organismes de bienfaisance canadiens qui aident les élèves en difficulté.</p>
+          <p lang="en">Supporting Canadian charities that help students facing academic challenges.</p>
+        </div>
+        <div class="pillar">
+          <h3><span lang="fr">Les bourses d'études</span><span lang="en">Scholarships</span></h3>
+          <p lang="fr">Avec le Fonds 1804, 13 bourses de 500 $ remises au Gala de la persévérance scolaire 2026.</p>
+          <p lang="en">With Fonds 1804, thirteen $500 scholarships awarded at the 2026 perseverance gala.</p>
+        </div>
+      </div>
+      <blockquote>
+        <span lang="fr">« Vous pouvez subir de nombreuses défaites, mais vous ne devez pas vous laisser abattre. »</span>
+        <span lang="en">“You may encounter many defeats, but you must not be defeated.”</span>
+        <cite>Maya Angelou</cite>
+      </blockquote>
+    </div>
+  </section>
+
+  <section class="donate" id="donner">
+    <div class="wrap">
+      <h2><span lang="fr">Faites partie de cette chaîne de solidarité</span><span lang="en">Join this chain of solidarity</span></h2>
+      <p lang="fr">Chaque don nourrit un enfant, soutient un enseignant ou ouvre la porte des études. Un reçu officiel aux fins de l'impôt est remis pour chaque don.</p>
+      <p lang="en">Every gift feeds a child, supports a teacher or opens the door to further study. An official tax receipt is issued for every donation.</p>
+      <!-- DONATION LINK: swap this href if the donation platform changes -->
+      <a class="btn" id="donateLink" href="https://www.canadahelps.org/en/charities/ivrance-and-emmanuel-pierre-foundation-fondation-ivrance-et-emmanuel-pierre/" target="_blank" rel="noopener">
+        <span lang="fr">Donner en ligne via CanadaHelps</span><span lang="en">Give online with CanadaHelps</span>
+      </a>
+      <div class="ways">
+        <div class="way">
+          <h3><span lang="fr">En ligne</span><span lang="en">Online</span></h3>
+          <p lang="fr">Carte de crédit ou PayPal sur CanadaHelps. Indiquez votre préférence : École Oasis, bourses ou don général. Reçu envoyé par courriel.</p>
+          <p lang="en">Credit card or PayPal on CanadaHelps. Choose Oasis School, scholarships or a general gift. Receipt sent by email.</p>
+        </div>
+        <div class="way">
+          <h3><span lang="fr">Virement Interac</span><span lang="en">Interac e-Transfer</span></h3>
+          <p lang="fr">À <a href="mailto:fondationfamillepierre@gmail.com">fondationfamillepierre@gmail.com</a>. Écrivez-nous ensuite avec votre nom complet et votre adresse pour le reçu.</p>
+          <p lang="en">To <a href="mailto:fondationfamillepierre@gmail.com">fondationfamillepierre@gmail.com</a>. Then email us your full name and address for your receipt.</p>
+        </div>
+        <div class="way">
+          <h3><span lang="fr">Par chèque</span><span lang="en">By cheque</span></h3>
+          <p lang="fr">À l'ordre de « Fondation Ivrance et Emmanuel Pierre ». Écrivez-nous pour recevoir l'adresse postale.</p>
+          <p lang="en">Payable to “Ivrance and Emmanuel Pierre Foundation”. Email us for our mailing address.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap cols">
+    <div>
+      <strong><span lang="fr">Fondation Ivrance et Emmanuel Pierre</span><span lang="en">Ivrance and Emmanuel Pierre Foundation</span></strong><br>
+      <span lang="fr">Organisme de bienfaisance enregistré</span><span lang="en">Registered charity</span> · 78208 7878 RR 0001
+    </div>
+    <div>
+      <a href="mailto:fondationfamillepierre@gmail.com">fondationfamillepierre@gmail.com</a><br>
+      Orléans (Ontario), Canada
+    </div>
+  </div>
+</footer>
+
+<script>
+  (function(){
+    var root=document.documentElement;
+    var q=new URLSearchParams(location.search).get('lang');
+    var saved=null; try{saved=localStorage.getItem('fiep-lang')}catch(e){}
+    var lang=q||saved||'fr';
+    function set(l){
+      root.lang=(l==='en')?'en':'fr';
+      document.title=(root.lang==='en')?'Ivrance and Emmanuel Pierre Foundation (FIEP)':'Fondation Ivrance et Emmanuel Pierre (FIEP)';
+      try{localStorage.setItem('fiep-lang',root.lang)}catch(e){}
+    }
+    set(lang);
+    document.getElementById('langBtn').addEventListener('click',function(){set(root.lang==='fr'?'en':'fr')});
+  })();
+</script>
+</body>
+</html>
